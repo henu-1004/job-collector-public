@@ -1,0 +1,77 @@
+{
+  "version": "2026-12-22",
+  "note": "공개 수집 허용 소스 목록. 여기 enabled=true 로 등록된 소스만 실행된다. 약관상 자동화 수집이 금지되거나 robots 가 막는 사이트는 코드에 어댑터가 없다.",
+  "sources": [
+    {
+      "id": "greeting-ats",
+      "name": "그리팅(Greeting) 기업 공개 채용 페이지",
+      "adapter": "adapters.public.greeting:GreetingAdapter",
+      "enabled": true,
+      "visibility": "public",
+      "robots_checked_at": "2026-12-22",
+      "robots_note": "확인한 기업 서브도메인: User-agent * Allow: / (지원 페이지 /o/*/apply, /m/*, /a/* 만 Disallow). Content-Signal: search=yes, ai-train=no — AI 학습·요약에 쓰지 않고 규칙 기반으로만 처리한다.",
+      "terms_note": "기업이 공개 게시한 채용 페이지. 제목·회사·지역·마감·직무·링크 등 메타데이터만 남기고 본문은 저장하지 않는다. 상세 본문은 스킬 태그 추출에만 쓰고 출력에 넣지 않는다.",
+      "request_delay_seconds": 0.8,
+      "max_detail_fetches_per_run": 25,
+      "seed_file": "config/seeds.json#greeting"
+    },
+    {
+      "id": "ninehire-ats",
+      "name": "나인하이어(Ninehire) 기업 공개 채용 페이지",
+      "adapter": "adapters.public.ninehire:NinehireAdapter",
+      "enabled": true,
+      "visibility": "public",
+      "robots_checked_at": "2026-12-22",
+      "robots_note": "확인한 서브도메인: Allow: /_backend/, Disallow: /api/, /service/, 쿼리 정렬·필터. 목록·상세 경로(/job_posting, /recruit, /careerboard)는 허용.",
+      "terms_note": "기업 공개 채용 페이지. 메타데이터+링크만 남기고 본문은 저장하지 않는다.",
+      "request_delay_seconds": 0.8,
+      "max_detail_fetches_per_run": 20,
+      "seed_file": "config/seeds.json#ninehire"
+    },
+    {
+      "id": "midas-recruiter",
+      "name": "마이다스 인재경영(Recruiter) 기업 공개 채용 목록",
+      "adapter": "adapters.public.midas:MidasAdapter",
+      "enabled": true,
+      "visibility": "public",
+      "robots_checked_at": "2026-12-22",
+      "robots_note": "예시 서브도메인(ktds.recruiter.co.kr): User-agent * Allow: / (첨부파일·리소스 제외).",
+      "terms_note": "기업 공개 채용 목록 JSON(jobflex)을 저속으로 호출. 메타데이터+링크만 남긴다.",
+      "request_delay_seconds": 0.8,
+      "max_pages_per_company": 2,
+      "seed_file": "config/seeds.json#midas"
+    },
+    {
+      "id": "rallit",
+      "name": "랠릿(Rallit) 공개 목록 JSON + 원문 링크아웃",
+      "adapter": "adapters.public.rallit:RallitAdapter",
+      "enabled": true,
+      "visibility": "public",
+      "robots_checked_at": "2026-12-22",
+      "robots_note": "User-agent * Allow: / (지원·인증·마이페이지·webview 등만 Disallow).",
+      "terms_note": "약관상 복사·복제·타인 제공 금지 조항이 있어 개인·저속·1일 1회로만 호출하고, 메타데이터(제목·회사·지역·레벨·마감·스킬 태그)와 원문 링크만 남긴다. 대외 공개 덤프·재배포 금지.",
+      "request_delay_seconds": 1.0,
+      "max_detail_fetches_per_run": 18
+    },
+    {
+      "id": "data-go-kr",
+      "name": "data.go.kr 공공 채용 API (재정경제부 15125273 / 인사혁신처 15156780)",
+      "adapter": "adapters.public.data_go_kr:DataGoKrAdapter",
+      "enabled": true,
+      "visibility": "public",
+      "robots_checked_at": "2026-12-22",
+      "robots_note": "공식 오픈 API — robots 대상 아님.",
+      "terms_note": "이용허락 제한 없음·개발계정 자동승인으로 알려진 API. DATA_GO_KR_API_KEY 가 없으면 NOT_CONFIGURED 로 건너뛴다(구조만 준비, 응답 스키마 실측 전).",
+      "requires_env": "DATA_GO_KR_API_KEY"
+    }
+  ],
+  "excluded_sources": [
+    {"name": "잡코리아", "reason": "약관상 자동화 수집 금지·판례(2017다224395) 리스크"},
+    {"name": "사람인 웹", "reason": "약관상 자동화 수집 금지. (승인된 사람인 OpenAPI 는 추후 별도 어댑터 후보)"},
+    {"name": "원티드 웹 내부 API", "reason": "robots Disallow: /api/ + 개인회원 약관 금지"},
+    {"name": "점핏", "reason": "2024-09-26 사람인 개인회원 약관 통합 — 자동 수집 금지 조항"},
+    {"name": "인크루트", "reason": "개인회원 약관 자동 수집 금지"},
+    {"name": "그룹바이 / 직행 / 캐치", "reason": "robots 전면 금지·차단(403)"},
+    {"name": "커리어링크 / 라운드HR 기업 서브도메인", "reason": "robots Disallow: /"}
+  ]
+}

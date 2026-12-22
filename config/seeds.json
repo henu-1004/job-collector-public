@@ -1,0 +1,437 @@
+{
+  "version": "2026-12-22",
+  "attribution": "그리팅·마이다스 시드의 일부는 KIMDONGWOOK12/job-radar(MIT License)의 companies.yaml 을 참고해 2026-12-22 현재 실제 응답이 확인된 호스트만 남겼다. 나인하이어 시드는 2026-12-22 공개 검색 결과에서 확인한 사이트다.",
+  "greeting": [
+    {
+      "name": "무신사",
+      "host": "musinsa.career.greetinghr.com",
+      "category": "대기업"
+    },
+    {
+      "name": "OCI",
+      "host": "oci.career.greetinghr.com",
+      "category": "대기업"
+    },
+    {
+      "name": "하이브",
+      "host": "hybe.career.greetinghr.com",
+      "category": "대기업"
+    },
+    {
+      "name": "카카오모빌리티",
+      "host": "kakaomobility.career.greetinghr.com",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "롯데백화점",
+      "host": "lotteshopping.career.greetinghr.com",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "W컨셉",
+      "host": "wconcept.career.greetinghr.com",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "KB증권",
+      "host": "kbsec.career.greetinghr.com",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "코오롱베니트",
+      "host": "kolonbenit.career.greetinghr.com",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "KCC글라스",
+      "host": "kccglass.career.greetinghr.com",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "아이에스동서",
+      "host": "isdongseo.career.greetinghr.com",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "이랜드이츠",
+      "host": "elandeats.career.greetinghr.com",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "동국시스템즈",
+      "host": "dongkuksystems.career.greetinghr.com",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "GS ITM",
+      "host": "gsitm.career.greetinghr.com",
+      "category": "중견기업"
+    },
+    {
+      "name": "컬리",
+      "host": "kurly.career.greetinghr.com",
+      "category": "강소·유망"
+    },
+    {
+      "name": "마이리얼트립",
+      "host": "myrealtrip.career.greetinghr.com",
+      "category": "강소·유망"
+    },
+    {
+      "name": "마키나락스",
+      "host": "makinarocks.career.greetinghr.com",
+      "category": "강소·유망"
+    },
+    {
+      "name": "올거나이즈",
+      "host": "allganize.career.greetinghr.com",
+      "category": "강소·유망"
+    },
+    {
+      "name": "캐치테이블",
+      "host": "catchtable.career.greetinghr.com",
+      "category": "강소·유망"
+    }
+  ],
+  "ninehire": [
+    {
+      "name": "컨테인어스",
+      "host": "containus.ninehire.site",
+      "path": "/job_posting",
+      "category": "중소",
+      "note": "부산 항만물류 IT (JAVA 백엔드 공고 확인)"
+    },
+    {
+      "name": "주식회사 지씨",
+      "host": "gc.ninehire.site",
+      "path": "/recruit",
+      "category": "중소",
+      "note": "부산 본사 정보통신"
+    },
+    {
+      "name": "네비웍스",
+      "host": "naviworks.ninehire.site",
+      "path": "/recruit",
+      "category": "중소",
+      "note": "안양, 해양·디지털트윈 SW"
+    },
+    {
+      "name": "잉카인터넷",
+      "host": "inca.ninehire.site",
+      "path": "/recruit",
+      "category": "중견",
+      "note": "서울, 보안SW"
+    },
+    {
+      "name": "INEX",
+      "host": "inexcareer.ninehire.site",
+      "path": "/recruit",
+      "category": "중소",
+      "note": "서울, 핀테크·보안"
+    },
+    {
+      "name": "미소",
+      "host": "miso.ninehire.site",
+      "path": "/careerboard",
+      "category": "중소",
+      "note": "서울, 오프라인 O2O"
+    },
+    {
+      "name": "이엘피",
+      "host": "elp.ninehire.site",
+      "path": "/recruit",
+      "category": "중소",
+      "note": "화성, 디스플레이·반도체 검사장비"
+    },
+    {
+      "name": "건일제약",
+      "host": "kuhnil.ninehire.site",
+      "path": "/job_posting",
+      "category": "중견",
+      "note": "제약(개발 공고 적음)"
+    },
+    {
+      "name": "에이치유지",
+      "host": "hug.ninehire.site",
+      "path": "/recruit",
+      "category": "중소",
+      "note": "서울, 커머스"
+    }
+  ],
+  "midas": [
+    {
+      "name": "KT",
+      "host": "kt.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "셀트리온",
+      "host": "celltrion.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "HD현대",
+      "host": "hd.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "DB",
+      "host": "dbgroup.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "LX",
+      "host": "lx.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "한진",
+      "host": "hanjingroup.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "에쓰오일",
+      "host": "s-oil.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "KT&G",
+      "host": "ktng.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "한국항공우주산업",
+      "host": "koreaaero.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "현대해상",
+      "host": "hi.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "태광",
+      "host": "taekwang.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "유진",
+      "host": "eugene.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "세아",
+      "host": "seah.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "에코프로",
+      "host": "ecoprogroup.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "BNK",
+      "host": "bnkfg.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "BGF",
+      "host": "bgf.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "원익",
+      "host": "wonik.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "한국콜마",
+      "host": "kolmar.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "오리온",
+      "host": "orion.recruiter.co.kr",
+      "category": "대기업"
+    },
+    {
+      "name": "KT DS",
+      "host": "ktds.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "케이뱅크",
+      "host": "kbank.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "현대모비스",
+      "host": "mobis.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "현대글로비스",
+      "host": "glovis.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "GS리테일",
+      "host": "gsretail.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "GS건설",
+      "host": "gsenc.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "한국타이어",
+      "host": "hankooktire.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "LS ELECTRIC",
+      "host": "lselectric.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "LS ITC",
+      "host": "lsitc.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "LS엠트론",
+      "host": "lsmtron.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "신한금융그룹",
+      "host": "shinhan.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "하나은행",
+      "host": "hanabank.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "신세계I&C",
+      "host": "shinsegaeinc.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "대한항공",
+      "host": "koreanair.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "NH투자증권",
+      "host": "nhqv.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "DL이앤씨",
+      "host": "dlenc.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "GS에너지",
+      "host": "gsenergy.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "E1",
+      "host": "e1.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "셀트리온제약",
+      "host": "celltrionph.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "KG모빌리티",
+      "host": "kgm.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "세아제강",
+      "host": "seahsteel.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "부산은행",
+      "host": "busanbank.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "경남은행",
+      "host": "knbank.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "BNK캐피탈",
+      "host": "bnkcapital.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "제주항공",
+      "host": "jejuair.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "AK플라자",
+      "host": "akplaza.recruiter.co.kr",
+      "category": "대기업 계열사"
+    },
+    {
+      "name": "안랩",
+      "host": "ahnlab.recruiter.co.kr",
+      "category": "중견기업"
+    },
+    {
+      "name": "웹젠",
+      "host": "webzen.recruiter.co.kr",
+      "category": "중견기업"
+    },
+    {
+      "name": "대웅",
+      "host": "daewoong.recruiter.co.kr",
+      "category": "중견기업"
+    },
+    {
+      "name": "유한양행",
+      "host": "yuhan.recruiter.co.kr",
+      "category": "중견기업"
+    },
+    {
+      "name": "한미약품",
+      "host": "hanmi.recruiter.co.kr",
+      "category": "중견기업"
+    },
+    {
+      "name": "코스맥스",
+      "host": "cosmax.recruiter.co.kr",
+      "category": "중견기업"
+    },
+    {
+      "name": "F&F",
+      "host": "fnf.recruiter.co.kr",
+      "category": "중견기업"
+    }
+  ],
+  "rallit": {
+    "keywords": [
+      "백엔드",
+      "Java",
+      "Spring"
+    ],
+    "pages_by_keyword": {
+      "백엔드": 4,
+      "Java": 2,
+      "Spring": 1
+    },
+    "page_size": 20,
+    "max_detail": 18
+  }
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+
+# 로컬 개인화(내 프로필·리포트)는 커밋하지 않는다
+local/profile.json
+local/report.html
+local/report.json
+
+# 임시 산출물
+data/*.tmp

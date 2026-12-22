@@ -1,0 +1,49 @@
+{
+  "_설명": "이 파일을 local/profile.json 으로 복사해 본인 값으로 고친 뒤 `python -m local.match` 를 실행하세요. profile.json 은 .gitignore 로 커밋에서 빠집니다.",
+  "name": "현우",
+  "headline": "Java/Spring 백엔드 신입",
+  "career": "신입",
+  "target_roles": ["백엔드", "서버", "API", "풀스택", "Java", "Spring", "전산", "DX", "AX"],
+  "regions": {
+    "preferred": ["부산", "경남", "울산"],
+    "acceptable": ["서울", "경기", "인천", "대전", "대구", "광주", "제주"],
+    "remote_ok": true
+  },
+  "owned_skills": [
+    "java", "spring", "spring-boot", "spring-webflux", "jpa", "mybatis", "jdbc", "querydsl",
+    "sql", "mysql", "postgresql", "oracle", "mariadb", "mssql",
+    "rest-api", "docker", "aws", "git", "linux", "python",
+    "javascript", "typescript", "react", "nginx", "tomcat"
+  ],
+  "learning_skills": ["kubernetes", "kafka", "redis", "elasticsearch", "msa", "ci-cd"],
+  "preferred_domains": [
+    "금융", "핀테크", "은행", "증권", "보험", "선박", "조선", "해양", "항만", "물류",
+    "제조", "공공", "AI", "LLM", "RAG", "플랫폼", "커머스"
+  ],
+  "avoid_keywords": [
+    "파견", "상주", "도급", "아웃소싱", "헤드헌터", "헤드헌팅", "서치펌", "SI", "SM",
+    "유지보수", "영업", "마케팅", "부트캠프", "교육생", "계약직", "인턴", "비서", "총무"
+  ],
+  "avoid_company_keywords": ["인플랩", "위미르"],
+  "min_salary": null,
+  "projects": [
+    {
+      "name": "FLOBANK",
+      "skills": ["java", "spring", "spring-boot", "jpa", "mysql", "rest-api"],
+      "domains": ["금융", "핀테크", "은행"],
+      "summary": "Java/Spring 기반 핀테크 웹 프로젝트"
+    },
+    {
+      "name": "I/O Flow Automation",
+      "skills": ["python"],
+      "domains": ["선박", "제조", "자동화"],
+      "summary": "Python·VBA로 I/O 데이터 검증·Termination List 생성을 자동화"
+    },
+    {
+      "name": "JJ Control Hub",
+      "skills": ["java", "spring-boot", "postgresql", "docker"],
+      "domains": ["제조", "사내 DX"],
+      "summary": "엑셀 업무를 웹으로 옮기는 사내 DX 도구"
+    }
+  ]
+}
