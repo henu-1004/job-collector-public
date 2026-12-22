@@ -1,16 +1,16 @@
 {
  "schema_version": "2",
  "profile": "public",
- "generated_at": "2026-12-22T17:34:03+09:00",
- "as_of": "2026-12-22T17:34:03+09:00",
+ "generated_at": "2026-12-22T17:41:24+09:00",
+ "as_of": "2026-12-22T17:41:24+09:00",
  "today": "2026-12-22",
  "item_count": 287,
- "previous_item_count": 290,
+ "previous_item_count": 287,
  "source_status": [
   {
    "source": "greeting-ats",
    "status": "SUCCESS",
-   "last_success_at": "2026-12-22T17:34:03+09:00",
+   "last_success_at": "2026-12-22T17:41:24+09:00",
    "fetched": 511,
    "kept": 131,
    "new": 0,
@@ -20,7 +20,7 @@
   {
    "source": "ninehire-ats",
    "status": "SUCCESS",
-   "last_success_at": "2026-12-22T17:34:03+09:00",
+   "last_success_at": "2026-12-22T17:41:24+09:00",
    "fetched": 59,
    "kept": 24,
    "new": 0,
@@ -30,8 +30,8 @@
   {
    "source": "midas-recruiter",
    "status": "SUCCESS",
-   "last_success_at": "2026-12-22T17:34:03+09:00",
-   "fetched": 1003,
+   "last_success_at": "2026-12-22T17:41:24+09:00",
+   "fetched": 1004,
    "kept": 21,
    "new": 0,
    "carried": 0,
@@ -40,7 +40,7 @@
   {
    "source": "rallit",
    "status": "SUCCESS",
-   "last_success_at": "2026-12-22T17:34:03+09:00",
+   "last_success_at": "2026-12-22T17:41:24+09:00",
    "fetched": 113,
    "kept": 111,
    "new": 0,
