@@ -70,7 +70,8 @@ def _parse_item(item: dict[str, Any], seed: dict[str, Any], host: str) -> RawJob
         region_raw = locations[0].get("addressName") or locations[0].get("placeName")
 
     tags = [t.get("content") for t in (item.get("tags") or []) if isinstance(t, dict) and t.get("content")]
-    employment = ", ".join(item.get("employmentType") or []) or "미기재"
+    emp_map = {"full_time": "정규직", "contract": "계약직", "intern": "인턴", "part_time": "파트타임", "freelance": "프리랜서"}
+    employment = ", ".join(emp_map.get(x, x) for x in (item.get("employmentType") or [])) or "미기재"
 
     return RawJob(
         source=SOURCE,

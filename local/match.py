@@ -22,6 +22,13 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_PATH = ROOT / "config" / "skills.json"
 STUDY_DECK_BASE = "https://henu-1004.github.io/study-deck/"
+SOURCE_LABEL = {
+    "greeting-ats": "그리팅(기업 채용)",
+    "ninehire-ats": "나인하이어(기업 채용)",
+    "midas-recruiter": "마이다스 인재경영",
+    "rallit": "랠릿",
+    "data-go-kr": "공공데이터포털",
+}
 
 KST = timezone(timedelta(hours=9))
 DECISION_RANK = {"matched": 0, "confirm": 1, "excluded": 2}
@@ -242,7 +249,7 @@ def evaluate_job(job: dict[str, Any], profile: dict[str, Any], tags: list[dict[s
         "company": company,
         "title": title,
         "url": job.get("url"),
-        "source": job.get("source"),
+        "source": SOURCE_LABEL.get(job.get("source"), job.get("source")),
         "deadline": job.get("deadline"),
         "deadline_now": job.get("deadline_now"),
         "deadline_type": job.get("deadline_type") or "UNKNOWN",
