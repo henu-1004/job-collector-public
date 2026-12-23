@@ -268,6 +268,7 @@ python -m local.match
 - 개인별 추천 등급(S/A/B)·지원 이력·프로필 등 개인정보는 스키마에 없다.
 - 생성: `python -m core.public_export --in data/jobs_live.json --out data/jobs_public.json` (같은 `public_web` 기준·같은 화이트리스트). `data/jobs_public.json` 은 자동 커밋하지 않고 필요할 때 생성한다 — 정본은 `data/jobs_live.json` + `public_web` 플래그.
 - 공개 페이지 딥링크(필터 쿼리): `?q=` 검색어 · `?cat=` 직무 · `?region=` 지역 · `?exp=` 경력 · `?skill=` 스킬 id · `?deadline=all` 마감 포함 · `?sort=deadline|recent|company`.
+- **기술 스택 칩 → Study Deck**: 카드의 기술 스택 칩은 `https://henu-1004.github.io/study-deck/?skills=<skill id>` 로 이동한다(예: `?skills=java`). 상단 필터 바의 기술 스택 드롭다운과 빠른 칩은 공개 보드 안에서의 필터다.
 
 ### 8.3 서비스 간 책임 분리 (확장 대비)
 
@@ -277,7 +278,7 @@ python -m local.match
 | `job-collector` (비공개) | 개인용 수집기 | 사용하지 않음(분리 유지) |
 | `job-board` (개인화) | 개인 프로필·등급·지원 이력 | 사용하지 않음(분리 유지) |
 | `자소서랍` (계획) | 사용자 프로필·지원 이력·매칭 | `jobs_public.json` 또는 딥링크(`?skill=java&region=부산`)로 공개 공고를 소비. 매칭·프로필은 자소서랍 책임 |
-| `Study Deck` (계획) | 스택별 학습 | 공개 페이지 `?skill=` 딥링크로 연결 가능 |
+| `Study Deck` | 스택별 학습 | 카드의 기술 스택 칩이 `https://henu-1004.github.io/study-deck/?skills=<skill id>` 로 이동 (Study Deck 쪽에서 `?skills=`·`?q=` 쿼리 필터 수신) |
 
 ### 8.4 한계·주의
 

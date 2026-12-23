@@ -11,6 +11,8 @@
   var SKILLS_URL = 'config/skills.json';
   var PAGE = 30;
   var KST_MS = 9 * 3600 * 1000;
+  // 카드의 기술 스택 칩 → Study Deck 해당 스킬 학습 화면 (?skills=<skill id>)
+  var STUDY_DECK_URL = 'https://henu-1004.github.io/study-deck/';
   var SHORT_SOURCE = {
     'greeting-ats': '그리팅 기업 채용 페이지',
     'ninehire-ats': '나인하이어 기업 채용 페이지',
@@ -67,6 +69,9 @@
   }
   function sourceName(id) {
     return SHORT_SOURCE[id] || id;
+  }
+  function studyUrl(skillId) {
+    return STUDY_DECK_URL + '?skills=' + encodeURIComponent(skillId);
   }
 
   // 공개 필드 화이트리스트 투영: 여기 없는 원본 필드(content_hash·extra·process·stack 등)는 화면으로 전달하지 않는다
@@ -212,11 +217,12 @@
   function cardHtml(v) {
     var b = deadlineBadge(v);
     var skHtml = '';
-    if (v.skills.length) {
+    if (v.sids.length) {
       var m = 8;
-      skHtml = '<div class="skls">' + v.skills.slice(0, m).map(function (s) {
-        return '<span class="skl">' + esc(s) + '</span>';
-      }).join('') + (v.skills.length > m ? '<span class="skl more">+' + (v.skills.length - m) + '</span>' : '') + '</div>';
+      skHtml = '<div class="skls">' + v.sids.slice(0, m).map(function (sid, idx) {
+        var lb = v.skills[idx];
+        return '<a class="skl link" href="' + esc(studyUrl(sid)) + '" target="_blank" rel="noopener noreferrer" title="Study Deck에서 ' + esc(lb) + ' 공부하기">' + esc(lb) + ' ↗</a>';
+      }).join('') + (v.sids.length > m ? '<span class="skl more" title="' + esc(v.skills.slice(m).join(', ')) + '">+' + (v.sids.length - m) + '</span>' : '') + '</div>';
     }
     var u = esc(v.url);
     return '<article class="card' + (v.closed ? ' closed' : '') + '" id="c' + v.i + '">' +
