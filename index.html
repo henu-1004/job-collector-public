@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공개 채용 공고 보드</title>
+<meta name="description" content="기업 공개 채용 페이지에서 수집한 채용 공고를 회사명·직무·지역·경력·기술 스택·마감일로 검색하고 원문 링크로 이동하는 공개 잡보드입니다.">
+<meta name="theme-color" content="#0B1220">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <div class="hd-top">
+    <span class="eyebrow">PUBLIC JOB BOARD</span>
+    <a class="repo" href="https://github.com/henu-1004/job-collector-public" target="_blank" rel="noopener">수집 데이터·코드 ↗</a>
+  </div>
+  <h1>공개 채용 공고 보드</h1>
+  <p class="sub">기업 공개 채용 페이지에서 수집한 공고를 검색·필터로 찾아보고, 원문에서 바로 확인하세요.</p>
+  <div class="stats">
+    <div class="stat"><b id="stat-total">–</b><span>공개 공고</span></div>
+    <div class="stat"><b id="stat-open">–</b><span>진행 중</span></div>
+    <div class="stat ho"><b id="stat-week">–</b><span>7일 내 마감</span></div>
+  </div>
+  <div class="upd"><span id="updated">불러오는 중…</span></div>
+</header>
+
+<div id="freshness" class="freshness" role="alert" hidden></div>
+
+<div id="filters" role="search">
+  <div class="qrow">
+    <input id="q" type="search" placeholder="회사·직무·기술 스택·지역 검색" autocomplete="off" aria-label="검색어">
+    <button type="button" id="reset" class="reset">초기화</button>
+  </div>
+  <div class="row">
+    <select id="cat" aria-label="직무"><option value="">전체 직무</option></select>
+    <select id="region" aria-label="지역"><option value="">전체 지역</option></select>
+    <select id="exp" aria-label="경력"><option value="">전체 경력</option></select>
+  </div>
+  <div class="row">
+    <select id="skill" aria-label="기술 스택"><option value="">전체 기술 스택</option></select>
+    <select id="deadline" aria-label="마감 여부">
+      <option value="open">진행 중만</option>
+      <option value="all">마감 포함</option>
+    </select>
+    <select id="sort" aria-label="정렬">
+      <option value="deadline">마감 임박순</option>
+      <option value="recent">최신 등록순</option>
+      <option value="company">회사명순</option>
+    </select>
+  </div>
+  <div id="chips" class="chips" aria-label="자주 보이는 기술 스택"></div>
+</div>
+
+<div id="resultbar" class="resultbar"><span id="count" aria-live="polite"></span><span id="sourceinfo" class="sourceinfo"></span></div>
+
+<main id="list"></main>
+<button type="button" id="sentinel" class="sentinel" hidden>더 보기</button>
+
+<section id="policy" class="policy" aria-labelledby="policy-h">
+  <h2 id="policy-h">수집 소스와 공개 기준</h2>
+  <p class="pnote">수집할 수 있는 소스와 <b>공개 화면에 다시 보여줘도 되는 소스</b>는 별개로 봅니다. 약관상 공개 재배포가 불가하거나 불명확한 소스는 공개 화면에서 제외하고, 아래 소스만 노출합니다. 공고 본문은 저장·노출하지 않으며 회사명·직무·지역·경력·기술 스택·마감일과 원문 링크만 보여줍니다.</p>
+  <div class="ptable" id="policy-in"></div>
+  <div class="ptable off" id="policy-out"></div>
+  <p class="pnote small" id="policy-reviewed"></p>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <b>공개 데이터 스키마</b>
+      <p><code>company</code> 회사명 · <code>title</code> 직무/공고명 · <code>category</code> 직무 분류 · <code>region</code> 지역 · <code>exp_tier</code> 경력 · <code>skills</code> 기술 스택 · <code>deadline_now</code>/<code>deadline_type</code> 마감일 · <code>url</code> 원문 링크</p>
+      <p class="small">개인별 추천 등급·지원 이력·프로필 등 개인정보는 수집하거나 보여주지 않습니다. 스키마와 자동 수집 구조는 <a href="https://github.com/henu-1004/job-collector-public#readme" target="_blank" rel="noopener">저장소 README</a>에 정리되어 있습니다.</p>
+    </div>
+    <div>
+      <b>자동 반영</b>
+      <p class="small">매일 새벽 수집 파이프라인이 갱신한 공개 공고 데이터를 이 페이지가 그대로 읽습니다. 별도 서버·DB·로그인이 없습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<noscript><div class="empty">이 페이지를 보려면 JavaScript를 켜 주세요.</div></noscript>
+<script src="app.js?v=1"></script>
+</body>
+</html>

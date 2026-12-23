@@ -6,6 +6,7 @@
 
 - **매일 03:17 KST** GitHub Actions cron(`17 18 * * *`)으로 자동 수집
 - 수집 → 정규화 → 중복 제거 → 직전 실행과 병합 → **CI 출력 게이트** → `data/jobs_live.json` 커밋
+- **공개 잡보드 (GitHub Pages)**: <https://henu-1004.github.io/job-collector-public/> — `public_web: true` 소스만 노출하는 정적 검색·필터 페이지 (`index.html`·`style.css`·`app.js`)
 - **로컬 개인화 매칭**(`local/`) — 내 프로필과 대조해 보유/부족 스택·매칭 사유·노이즈 컷을 로컬 HTML/JSON 리포트로 출력
 
 > ⚠️ 이 저장소에는 잡코리아·사람인 웹·원티드 웹·점핏·인크루트·그룹바이·직행·캐치 등
@@ -61,6 +62,8 @@ job-collector-public/
 │   ├── profile.example.json  # 프로필 템플릿 → local/profile.json 으로 복사해 사용
 │   ├── match.py              # python -m local.match
 │   └── report.py             # HTML 리포트 렌더러
+├── core/public_export.py     # 공개 화면·외부 연동용 공개 공고 투영 (python -m core.public_export)
+├── index.html · style.css · app.js   # 공개 잡보드 (GitHub Pages 정적 웹)
 ├── data/jobs_live.json       # 수집 결과(자동 갱신, 커밋됨)
 ├── tests/                    # 표준 라이브러리 unittest
 └── .github/workflows/collect.yml
@@ -223,7 +226,68 @@ python -m local.match
 
 ---
 
-## 8. 확인 필요 · 한계
+## 8. 공개 잡보드 (GitHub Pages)
+
+- **주소**: <https://henu-1004.github.io/job-collector-public/>
+- **구성**: 저장소 루트의 정적 파일(`index.html` · `style.css` · `app.js`) + `.nojekyll`. 서버·DB·로그인·빌드 없음. GitHub Pages 소스 = `main` 브랜치 루트(`/`).
+- **자동 반영**: `.github/workflows/collect.yml` 이 매일 03:17 KST 수집 후 커밋하는 `data/jobs_live.json` 을 페이지가 직접 읽는다(워크플로 파일은 수정하지 않음 — GitHub App 에 `workflows` 권한이 없다). `main` 커밋 → GitHub Pages 자동 배포 → 다음 방문 시 반영.
+- **공개 필터(핵심)**: 페이지는 `config/source-registry.json` 의 `sources[].public_web === true` 인 소스만 렌더링한다. 레지스트리를 못 읽으면 아무 공고도 그리지 않는다(fail-closed). `data/jobs_live.json` 에는 모든 소스가 있지만, 공개 화면에는 허용 소스만 화이트리스트 필드로 투영한다.
+
+### 8.1 소스별 공개 재배포 검토 (2026-12-23)
+
+| 소스 | 공개 노출 | 근거 |
+|---|---|---|
+| `greeting-ats` 그리팅 | ✅ `public_web: true` | 기업회원 통합 이용약관(2026-05-01 시행)에 제3자 공개 재배포 금지 조항 없음(제15조② 공고문 저작권은 기업 회원 귀속, 약관 의무는 기업회원 대상). robots.txt: `User-agent: *` `Allow: /`, `Content-Signal: search=yes, ai-train=no, use=reference`. 메타데이터+원문 링크만 노출, 본문 미저장·미노출. |
+| `data-go-kr` 공공 API | ✅ `public_web: true` | data.go.kr 이용허락범위 제한 없음(공공누리 제1유형 상당) — 출처 표시. (`DATA_GO_KR_API_KEY` 설정 시 수집) |
+| `ninehire-ats` 나인하이어 | ❌ `public_web: false` | 이용약관 제17조⑥: 회사가 DB 제작자로서 권리 보유, 크롤링·미러링 등 대규모 기계적 이용 엄격 금지. 제19조④: 기업회원의 무단 복제·타인 제공 금지. |
+| `midas-recruiter` 마이다스 | ❌ `public_web: false` | 공개 약관·정책 문서를 확인할 수 없음(B2B, 기업 채용 페이지 약관 링크 없음). 약관 불명확 → 제외. |
+| `rallit` 랠릿 | ❌ `public_web: false` | 개인회원 이용약관: 회사 사전 동의 없이 얻은 정보 복사·복제·번역·출판·방송·타인 제공 금지. |
+
+- 플래그(`public_web`)를 바꾸면 사이트와 `core.public_export` 가 같은 기준으로 즉시 반영한다. 약관·robots 재검토 후 갱신하고 `public_web_reviewed_at` 을 남긴다.
+- 제외 소스도 `data/jobs_live.json` 에는 남는다(로컬 개인화 `local/match` 흐름 유지). 공개 화면·외부 연동용 사본이 필요하면 아래 export 로 만든다.
+
+### 8.2 공개 공고 스키마 (`PublicJob`, `jobs_public.json`)
+
+```json
+{
+  "schema_version": "1", "kind": "public_jobs", "profile": "public-web",
+  "source_as_of": "2026-12-23T08:00:43+09:00", "public_sources": ["data-go-kr", "greeting-ats"],
+  "item_count": 131,
+  "items": [{
+    "source": "greeting-ats", "job_id": "greeting-oci-249136",
+    "company": "OCI", "title": "Java 백엔드 신입 개발자", "category": "백엔드",
+    "region": "서울", "exp_tier": "신입", "skills": ["java", "spring-boot"],
+    "deadline_now": "2026-12-31", "deadline_type": "FIXED",
+    "url": "https://oci.career.greetinghr.com/ko/o/249136",
+    "first_seen": "2026-12-22", "last_seen": "2026-12-23"
+  }]
+}
+```
+
+- 화이트리스트: `company` 회사명 · `title` 직무/공고명 · `category` 직무 분류 · `region` 지역 · `exp_tier` 경력 · `skills` 기술 스택(skills.json id) · `deadline_now`·`deadline_type` 마감일(`FIXED`/`ROLLING`/`UNKNOWN`) · `url` 원문 링크 (+ `source`, `job_id`, `first_seen`, `last_seen`).
+- 개인별 추천 등급(S/A/B)·지원 이력·프로필 등 개인정보는 스키마에 없다.
+- 생성: `python -m core.public_export --in data/jobs_live.json --out data/jobs_public.json` (같은 `public_web` 기준·같은 화이트리스트). `data/jobs_public.json` 은 자동 커밋하지 않고 필요할 때 생성한다 — 정본은 `data/jobs_live.json` + `public_web` 플래그.
+- 공개 페이지 딥링크(필터 쿼리): `?q=` 검색어 · `?cat=` 직무 · `?region=` 지역 · `?exp=` 경력 · `?skill=` 스킬 id · `?deadline=all` 마감 포함 · `?sort=deadline|recent|company`.
+
+### 8.3 서비스 간 책임 분리 (확장 대비)
+
+| 서비스 | 책임 | 공개 공고 데이터 사용 |
+|---|---|---|
+| `job-collector-public` (이 저장소) | 공개 소스 수집·정규화·공개 잡보드 서빙 | 원본 `data/jobs_live.json` + `public_web` 필터의 정본 |
+| `job-collector` (비공개) | 개인용 수집기 | 사용하지 않음(분리 유지) |
+| `job-board` (개인화) | 개인 프로필·등급·지원 이력 | 사용하지 않음(분리 유지) |
+| `자소서랍` (계획) | 사용자 프로필·지원 이력·매칭 | `jobs_public.json` 또는 딥링크(`?skill=java&region=부산`)로 공개 공고를 소비. 매칭·프로필은 자소서랍 책임 |
+| `Study Deck` (계획) | 스택별 학습 | 공개 페이지 `?skill=` 딥링크로 연결 가능 |
+
+### 8.4 한계·주의
+
+- GitHub 연결 앱에 `workflows` 권한이 없어 `.github/workflows/collect.yml` 을 수정하지 않았다. 그래서 파이프라인 대신 페이지가 `data/jobs_live.json` 을 읽어 클라이언트에서 allowlist·화이트리스트로 투영한다. (워크플로 권한이 생기면 `core.public_export` 로 `data/jobs_public.json` 을 커밋하도록 전환할 수 있다 — 페이지는 그대로 둬도 된다.)
+- 공개 저장소의 `data/jobs_live.json` 자체에는 제외 소스(나인하이어·마이다스·랠릿)도 들어 있다(기존부터 공개 저장소에 있던 파일). 공개 화면과 export 에서는 빠진다.
+- 공개 화면은 비영리·출처 표시·원문 링크아웃을 전제로 한다. 수익화·대량 재배포는 하지 않는다.
+
+---
+
+## 9. 확인 필요 · 한계
 
 - **data.go.kr 공공 API**: 키가 없어 실제 응답 스키마를 실측하지 못했습니다. `adapters/public/data_go_kr.py` 는
   방어적 파서 골격만 있고, 키 발급 후 필드 매핑 검증이 필요합니다.
